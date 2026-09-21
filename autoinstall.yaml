@@ -245,7 +245,7 @@ autoinstall:
       # Change the LUKS key: use printf '%s' to avoid trailing newline on both
       # the old key (stdin) and new key (process substitution) - echo appends \n
       # which gets stored as part of the key, causing boot-time password mismatch.
-      printf '%s' "ubuntu" | cryptsetup luksChangeKey "$DEVICE" <(printf '%s' "$NEW_PASS")
+      printf '%s' "Ubuntu" | cryptsetup luksChangeKey "$DEVICE" <(printf '%s' "$NEW_PASS")
       LUKS_RESULT=$?
 
       echo "$(date '+%Y-%m-%d %H:%M:%S') [LUKS-ROOT] cryptsetup exit_code=${LUKS_RESULT}" >> "$LOGFILE"
